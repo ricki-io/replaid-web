@@ -401,10 +401,20 @@ test('all built routes defer analytics to the consent control and expose a way t
   for (const name of pages) {
     const html = await readPage(name);
     assert.ok(!/<script[^>]+src="https:\/\/www\.googletagmanager\.com/.test(html), `Analytics loaded before consent: ${name}`);
-    assert.match(html, /data-cookie-banner/);
-    assert.match(html, /data-analytics-enabled="true"/);
-    assert.match(html, /data-analytics-choice="rejected"/);
-    assert.match(html, /data-analytics-choice="accepted"/);
+    if (html.includes('data-measurement-panel')) {
+      assert.match(html, /data-endpoint="https:\/\/app\.replaid\.pro\/measurement\/consent"/);
+      assert.match(html, /data-measurement-choice="none"/);
+      assert.match(html, /data-measurement-choice="save"/);
+      assert.match(html, /data-measurement-choice="all"/);
+      assert.match(html, /data-measurement-analytics/);
+      assert.match(html, /<script[^>]+src="https:\/\/app\.replaid\.pro\/measurement\.js"[^>]*defer/);
+      assert.ok(!/<script[^>]+src="https:\/\/bzrcdn\.openai\.com/.test(html), `Pixel loaded before consent: ${name}`);
+    } else {
+      assert.match(html, /data-cookie-banner/);
+      assert.match(html, /data-analytics-enabled="true"/);
+      assert.match(html, /data-analytics-choice="rejected"/);
+      assert.match(html, /data-analytics-choice="accepted"/);
+    }
     const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1] ?? '';
     assert.ok(links(footer).some(link => link.text === 'Cookies' && link.href === '/cookies/#preferences'), `Missing settings access: ${name}`);
     assert.doesNotMatch(footer, /data-cookie-settings|<button/);
@@ -412,8 +422,12 @@ test('all built routes defer analytics to the consent control and expose a way t
   const policy = await readPage('cookies/index.html');
   const settings = policy.match(/<section id="preferences">([\s\S]*?)<\/section>/)?.[1] ?? '';
   assert.match(settings, /<h2>Cookie settings<\/h2>/);
-  assert.match(settings, /data-analytics-choice="rejected"/);
-  assert.match(settings, /data-analytics-choice="accepted"/);
+  if (policy.includes('data-measurement-panel')) {
+    assert.match(settings, /data-measurement-settings/);
+  } else {
+    assert.match(settings, /data-analytics-choice="rejected"/);
+    assert.match(settings, /data-analytics-choice="accepted"/);
+  }
   assert.match(settings, /data-cookie-status/);
   assert.match(settings, /withdraw earlier consent/);
 });

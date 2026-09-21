@@ -1,0 +1,17 @@
+---
+const appUrl = (import.meta.env.PUBLIC_MEASUREMENT_APP_URL || 'https://app.replaid.pro').replace(/\/$/, '');
+const pixelId = import.meta.env.PUBLIC_OPENAI_ADS_PIXEL_ID || '';
+---
+<section class="cookie-banner" data-measurement-panel data-endpoint={`${appUrl}/measurement/consent`} data-pixel-id={pixelId} data-ga-id="G-T2C7LJY6CL" data-marketing="true" role="region" aria-labelledby="measurement-title" hidden>
+  <h2 id="measurement-title">Optional measurement</h2>
+  <p>Choose whether to allow Google Analytics and advertising measurement with OpenAI. Your choice also applies to setup progress in the Replaid app. Customer messages are not included. <a href="/cookies/">Cookie details</a></p>
+  <label class="measurement-option"><input type="checkbox" data-measurement-analytics /> Analytics and setup progress</label>
+  {pixelId && <label class="measurement-option"><input type="checkbox" data-measurement-advertising /> Advertising measurement with OpenAI</label>}
+  <div class="cookie-actions"><button type="button" data-measurement-choice="none">Reject optional</button><button type="button" data-measurement-choice="save">Save choices</button><button type="button" data-measurement-choice="all">Allow optional</button></div>
+  <p data-measurement-status role="status" aria-live="polite"></p>
+</section>
+<script is:inline src={`${appUrl}/measurement.js`} defer></script>
+<style>
+  .cookie-actions { flex-wrap: wrap; }
+  .measurement-option { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; }
+</style>

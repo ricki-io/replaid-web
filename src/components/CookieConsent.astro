@@ -1,15 +1,17 @@
 ---
+import MeasurementConsent from './MeasurementConsent.astro';
 const enabled = import.meta.env.PROD;
+const measurementEnabled = import.meta.env.PUBLIC_MEASUREMENT_ENABLED === 'true';
 ---
-<section class="cookie-banner" data-cookie-banner data-analytics-enabled={String(enabled)} role="region" aria-labelledby="cookie-title" hidden>
+{measurementEnabled ? <MeasurementConsent /> : <section class="cookie-banner" data-cookie-banner data-analytics-enabled={String(enabled)} role="region" aria-labelledby="cookie-title" hidden>
   <h2 id="cookie-title">Optional analytics</h2>
   <p>Allow Google Analytics to help us understand visits to this website. You can use the site without it. Change your choice at any time in the <a href="/cookies/#preferences">Cookie Policy</a>.</p>
   <div class="cookie-actions"><button type="button" data-analytics-choice="rejected">Reject analytics</button><button type="button" data-analytics-choice="accepted">Allow analytics</button></div>
-</section>
+</section>}
 <script>
   import { initAnalyticsConsent } from './analytics-consent.mjs';
   const banner = document.querySelector<HTMLElement>('[data-cookie-banner]');
-  initAnalyticsConsent({ enabled: banner?.dataset.analyticsEnabled === 'true' });
+  if (banner) initAnalyticsConsent({ enabled: banner.dataset.analyticsEnabled === 'true' });
 </script>
 <style is:global>
   .cookie-banner { position: fixed; z-index: 100; left: 20px; bottom: 20px; width: min(470px, calc(100% - 40px)); padding: 23px; border: 1px solid #dce5ec; border-radius: 20px; background: #fff; color: #10151b; box-shadow: 0 10px 45px rgb(32 60 82 / 15%); font-family: 'Inter Variable', sans-serif; }
