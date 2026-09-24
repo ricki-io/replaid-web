@@ -7,6 +7,26 @@ const channels = [
   { platform: 'telegram', label: 'Telegram' },
   { platform: 'widget', label: 'Replaid widget' },
 ] as const;
+const mobileChannelPaths = [
+  'M7.5 0V12Q7.5 34 20 34H38Q50 34 50 58V64',
+  'M24.5 0V14Q24.5 34 35 34H38Q50 34 50 58V64',
+  'M41.5 0V16C41.5 37 50 32 50 58V64',
+  'M58.5 0V16C58.5 37 50 32 50 58V64',
+  'M75.5 0V14Q75.5 34 65 34H62Q50 34 50 58V64',
+  'M92.5 0V12Q92.5 34 80 34H62Q50 34 50 58V64',
+];
+const mobileAgentPaths = [
+  'M50 0V8Q50 30 36 30H28Q16 30 16 52V64',
+  'M50 0V64',
+  'M50 0V8Q50 30 64 30H72Q84 30 84 52V64',
+];
+const mobileRoutes = [
+  { channel: 0, agent: 1 },
+  { channel: 1, agent: 0 },
+  { channel: 2, agent: 2 },
+  { channel: 3, agent: 1 },
+  { channel: 4, agent: 0 },
+];
 const connectionPaths = [
   'M190 45C285 45 290 167 420 167',
   'M110 100C265 100 280 175 420 175',
@@ -39,42 +59,58 @@ const connectionPaths = [
       {channels.map((channel, index) => (
         <a class:list={['connector-tile', 'liquid-glass', 'channel-node', `channel-node-${index}`]} href="#connections" aria-label={`${channel.label}. Explore connections.`}>
           <BrandLogo platform={channel.platform} />
+          <span class="mobile-node-highlight mobile-channel-highlight" style={`--mobile-flow-delay: calc(${-index} * var(--mobile-route-duration) * .2)`} aria-hidden="true"></span>
           <span class="node-tooltip">{channel.label}</span>
         </a>
       ))}
       <a class="connector-tile liquid-glass channel-node channel-node-more" href="#connections" aria-label="Explore more connections"><span aria-hidden="true">•••</span></a>
     </div>
-    <div class="replaid-node">
-      <svg class="mobile-connector-arrow" width="40" height="52" viewBox="0 0 40 52" fill="none" aria-hidden="true">
-        <path class="mobile-arrow-glow" d="M20 5v40m-10-10 10 10 10-10M10 15 20 5l10 10" />
-        <path d="M20 5v40m-10-10 10 10 10-10M10 15 20 5l10 10" />
-        <g class="connector-energy connector-channel-energy" style="--energy-delay: -.8s">
-          <path class="energy-halo" d="M20 5v40" pathLength="100" />
-          <path class="energy-core" d="M20 5v40" pathLength="100" />
+    <svg class="mobile-connector-lines mobile-channel-lines" viewBox="0 0 100 64" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <g class="mobile-connector-tracks">
+        {mobileChannelPaths.map(path => <path d={path} />)}
+      </g>
+      {mobileRoutes.map((route, index) => (
+        <g class="mobile-flow mobile-channel-flow" style={`--mobile-flow-delay: calc(${-index} * var(--mobile-route-duration) * .2); offset-path: path("${mobileChannelPaths[route.channel]}")`}>
+          <path class="mobile-flow-halo" d="M0 0l.001 .001" />
+          <path class="mobile-flow-core" d="M0 0l.001 .001" />
         </g>
-      </svg>
+      ))}
+    </svg>
+    <div class="replaid-node">
       <div class="connector-tile liquid-glass replaid-tile">
         <img class="replaid-tile-logo" src="/favicon.svg" width="518" height="553" alt="" aria-hidden="true" />
         <span class="replaid-tile-wordmark">Replaid</span>
       </div>
     </div>
-    <div class="agent-node">
-      <svg class="mobile-connector-arrow" width="40" height="52" viewBox="0 0 40 52" fill="none" aria-hidden="true">
-        <path class="mobile-arrow-glow" d="M20 5v40m-10-10 10 10 10-10" />
-        <path d="M20 5v40m-10-10 10 10 10-10" />
-        <g class="connector-energy" style="--energy-delay: -2.3s">
-          <path class="energy-halo" d="M20 5v40" pathLength="100" />
-          <path class="energy-core" d="M20 5v40" pathLength="100" />
+    <svg class="mobile-connector-lines mobile-agent-lines" viewBox="0 0 100 64" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <g class="mobile-connector-tracks">
+        {mobileAgentPaths.map(path => <path d={path} />)}
+      </g>
+      {mobileRoutes.map((route, index) => (
+        <g class="mobile-flow mobile-agent-flow" style={`--mobile-flow-delay: calc(${-index} * var(--mobile-route-duration) * .2); offset-path: path("${mobileAgentPaths[route.agent]}")`}>
+          <path class="mobile-flow-halo" d="M0 0l.001 .001" />
+          <path class="mobile-flow-core" d="M0 0l.001 .001" />
         </g>
-      </svg>
+      ))}
+    </svg>
+    <div class="agent-node">
       <div class="connector-tile liquid-glass agent-ghost ghost-top" title="Claude">
         <img class="agent-brand-logo" src="/claude.svg" width="64" height="64" alt="Claude" />
+        {mobileRoutes.map((route, index) => route.agent === 0 && (
+          <span class="mobile-node-highlight mobile-agent-highlight" style={`--mobile-flow-delay: calc(${-index} * var(--mobile-route-duration) * .2)`} aria-hidden="true"></span>
+        ))}
       </div>
       <div class="connector-tile liquid-glass agent-ghost ghost-bottom" title="Hermes Agent">
         <img class="agent-brand-logo hermes-nous-logo" src="/hermes-agent-nous.png" width="64" height="64" alt="Hermes Agent" />
+        {mobileRoutes.map((route, index) => route.agent === 2 && (
+          <span class="mobile-node-highlight mobile-agent-highlight" style={`--mobile-flow-delay: calc(${-index} * var(--mobile-route-duration) * .2)`} aria-hidden="true"></span>
+        ))}
       </div>
       <div class="connector-tile liquid-glass agent-tile" title="ChatGPT">
         <img class="agent-brand-logo chatgpt-logo" src="/chatgpt.svg" width="112" height="112" alt="ChatGPT" />
+        {mobileRoutes.map((route, index) => route.agent === 1 && (
+          <span class="mobile-node-highlight mobile-agent-highlight" style={`--mobile-flow-delay: calc(${-index} * var(--mobile-route-duration) * .2)`} aria-hidden="true"></span>
+        ))}
       </div>
     </div>
   </div>
