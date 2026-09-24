@@ -25,6 +25,11 @@
 }
 .sky-hero-copy > p { margin: 20px auto 25px; color: #64707f; font-size: 18px; line-height: 1.5; max-width: 690px; }
 .sky-hero-copy > .hero-registration-note { margin: 14px auto 0; font-size: 13px; line-height: 1.6; }
+.hero-actions { display: flex; align-items: center; justify-content: center; gap: 12px; }
+@media (max-width: 600px) {
+  .hero-actions { flex-direction: column; max-width: 320px; margin-inline: auto; }
+  .hero-actions > .sky-button { width: 100%; }
+}
 .hero-supporting { display: block; margin-bottom: 14px; color: #385267; font-size: 13px; }
 .hero-uneed { display: inline-flex; align-items: center; gap: 7px; border-radius: 4px; }
 .hero-uneed strong { font-weight: 600; }
