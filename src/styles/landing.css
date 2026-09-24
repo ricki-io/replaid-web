@@ -203,7 +203,7 @@
   .mobile-connector-lines path { vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
   .mobile-connector-tracks { stroke: rgb(255 255 255 / 88%); stroke-width: 1.35; }
   .mobile-flow { opacity: 0; offset-distance: 0%; offset-rotate: 0deg; offset-anchor: 0px 0px; animation-duration: var(--mobile-route-duration); animation-timing-function: linear; animation-iteration-count: infinite; animation-delay: var(--mobile-flow-delay); }
-  .mobile-flow-halo { stroke: var(--connector-glow-color); stroke-width: var(--connector-halo-size); filter: blur(var(--connector-glow-blur)); }
+  .mobile-flow-halo { stroke: var(--connector-glow-color); stroke-width: calc(var(--connector-halo-size) * var(--glow-layer-size)); }
   .mobile-flow-core { stroke: #fff; stroke-width: var(--connector-core-size); }
   .mobile-channel-flow { animation-name: mobile-channel-round-trip; }
   .mobile-agent-flow { animation-name: mobile-agent-round-trip; }

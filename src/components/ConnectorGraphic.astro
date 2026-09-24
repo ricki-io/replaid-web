@@ -20,6 +20,15 @@ const mobileAgentPaths = [
   'M50 0V64',
   'M50 0V8Q50 30 64 30H72Q84 30 84 52V64',
 ];
+// Layered round strokes keep the glow soft without SVG filter scaling differences.
+const mobileGlowLayers = [
+  { size: 1.65, opacity: .025 },
+  { size: 1.45, opacity: .04 },
+  { size: 1.25, opacity: .065 },
+  { size: 1.05, opacity: .10 },
+  { size: .85, opacity: .15 },
+  { size: .65, opacity: .22 },
+];
 const mobileRoutes = [
   { channel: 0, agent: 1 },
   { channel: 1, agent: 0 },
@@ -71,7 +80,9 @@ const connectionPaths = [
       </g>
       {mobileRoutes.map((route, index) => (
         <g class="mobile-flow mobile-channel-flow" style={`--mobile-flow-delay: calc(${-index} * var(--mobile-route-duration) * .2); offset-path: path("${mobileChannelPaths[route.channel]}")`}>
-          <path class="mobile-flow-halo" d="M0 0l.001 .001" />
+          {mobileGlowLayers.map(layer => (
+            <path class="mobile-flow-halo" d="M0 0l.001 .001" style={`--glow-layer-size: ${layer.size}; opacity: ${layer.opacity}`} />
+          ))}
           <path class="mobile-flow-core" d="M0 0l.001 .001" />
         </g>
       ))}
@@ -88,7 +99,9 @@ const connectionPaths = [
       </g>
       {mobileRoutes.map((route, index) => (
         <g class="mobile-flow mobile-agent-flow" style={`--mobile-flow-delay: calc(${-index} * var(--mobile-route-duration) * .2); offset-path: path("${mobileAgentPaths[route.agent]}")`}>
-          <path class="mobile-flow-halo" d="M0 0l.001 .001" />
+          {mobileGlowLayers.map(layer => (
+            <path class="mobile-flow-halo" d="M0 0l.001 .001" style={`--glow-layer-size: ${layer.size}; opacity: ${layer.opacity}`} />
+          ))}
           <path class="mobile-flow-core" d="M0 0l.001 .001" />
         </g>
       ))}
