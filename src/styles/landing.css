@@ -30,11 +30,6 @@
   .hero-actions { flex-direction: column; max-width: 320px; margin-inline: auto; }
   .hero-actions > .sky-button { width: 100%; }
 }
-.hero-supporting { display: block; margin-bottom: 14px; color: #385267; font-size: 13px; }
-.hero-uneed { display: inline-flex; align-items: center; gap: 7px; border-radius: 4px; }
-.hero-uneed strong { font-weight: 600; }
-.hero-uneed > span { color: #eab308; font-size: 15px; }
-.hero-uneed:hover { color: #10151b; }
 .connector-figure { max-width: 1088px; margin: 48px auto 0; padding: 0 24px 48px; }
 .connector-graphic { --connector-flow-duration: 4.5s; --connector-core-size: 6px; --connector-halo-size: 14px; --connector-glow-blur: 3px; --connector-glow-color: #c8f1ff; height: 360px; position: relative; isolation: isolate; }
 .connector-atmosphere {
